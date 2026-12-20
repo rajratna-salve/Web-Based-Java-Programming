@@ -1,0 +1,65 @@
+
+Day 5:
+Persistence Life Cycle:
+In any persistence oriented technology, there is one and only one object solely responsible for handling persistence related operations (CRUD). It is commonly known as Persistence Context.
+E.g. In JDBC it is java.sql.Connection, in Hibernate it is org.hibernate.Session and in JPA it is jakarta.persistence.EntityManager.
+
+The object of an entity class goes through several stages which are associated with the persistence context i.e. Session in case of Hibernate.
+
+There are 4 states:
+TRANSIENT
+PERSISTENT
+DETACHED
+REMOVED
+
+TRANSIENT:
+When the entity is not yet associated with the persistence context, it is said to be in TRANSIENT state. In this case, the entity does not have its own identity.
+
+PERSISTENT:
+When the entity is associated with the persistence context, it is said to be in PERSISTENT state. In this case, the entity has its own identity. This means that the state held by entity is synchronized with database once the transaction is committed.
+
+DETACHED:
+When the persistence context with which the entity is attached gets closed, that entity is said to be in DETACHED state. In this case, the state held by entity is not synchronized with database.
+
+REMOVED:
+When the relevant entity is removed from the persistence store, it is said to be in REMOVED state.
+
+Re-Attachment:
+Sometimes, in a business application there might some long running transactions. In this case, it is not recommended to keep the Session alive as the transaction is taking longer time. Therefore, the Session is closed. This causes the entity to enter into DETACHED state. Whatever changes are made to this entity are not taken into consideration because it is in DETACHED state. In order to do so, it needs to be made PERSISTENT again. This is called as Re-Attachment. This is especially required for performance optimization. This is done using merge() method of Session interface.
+
+Associations / Relationships:
+In a business application, there are different types of entities and these entities are related to each other depending upon the requirement. In this scenario, it is necessary to map these relationships to the corresponding tables in database. This is known as Association Mapping.
+
+In object oriented programming model, there are 4 types of relationships:
+One to One
+One to Many
+Many to One
+Many to Many
+
+These relationships are further having 2 types:
+Unidirectional
+Bidirectional
+
+This seems that there are total 8 relationships but in reality, they are 7 because One to Many Bidirectional and Many to One Bidirectional are same.
+
+Unidirectional Associations:
+In this association, one entity holds reference or references to another entity; but the 2nd entity does not hold any reference back to 1st.
+
+One to One Unidirectional:
+In this, one entity holds a single reference to another; but the 2nd does not hold anything back to 1st.
+In order to implement One to One association, JPA provides @OneToOne annotation. It can be applied either at the field level or getter method level of the field. Since it establishes relationship between 2 tables, it is necessary to map foreign-key column as well. This is done using @JoinColumn annotation. It can be applied either at the field level or getter method level of the field.
+
+One to Many Unidirectional:
+In this, one entity holds a collection of references to another; but the 2nd does not hold anything back to 1st.
+In order to implement One to Many association, JPA provides @OneToMany annotation. It can be applied either at the field level or getter method level of the field. The foreign key column is configured using the same annotation i.e. @JoinColumn.
+
+Bidirectional Associations:
+In this association, both the entities hold reference or references to each other. In order to make the association bidirectional, developer must set both ends of the association; otherwise it results into the problem of data inconsistency.
+This leads to another problem. Since both ends are set, Hibernate tries to update foreign key column twice i.e. from both ends. This increases the number of database calls unnecessarily and due to which performance gets hampered.
+In order to address this problem, it is necessary to intimate Hibernate that which end of the association should be taken into consideration. The end that is taken into consideration is called as OWNING side and the other end is called as INVERSE side. Once it is done, Hibernate ignores changes made to the INVERSE side and considers only when they are made to the OWNING side.
+
+Many to Many Bidirectional:
+In this case, both the entities hold references to each other. In order to implement Many to Many association, JPA provides @ManyToMany annotation. It can be applied either at the field level or getter method level of the field. In order to indicate the INVERSE side, @ManyToMany annotation provides mappedBy attribute. It specifies name of the property used in the entity class that acts as an OWNING side. Once it is specified, the relevant entity in which it appears becomes INVERSE side and the other entity automatically becomes the OWNING side.
+
+In Many to Many associations, to establish relationship it is always necessary to have a third table that is commonly referred as a Junction Table or a Join Table. In order to configure such a table, JPA provides @JoinTable annotation. It can be applied either at the field level or getter method level of the field defined within the entity class that represents OWNING side.
+
