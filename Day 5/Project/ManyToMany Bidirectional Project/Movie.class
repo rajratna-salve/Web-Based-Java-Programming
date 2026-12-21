@@ -1,0 +1,52 @@
+package example.hibernate.entity;
+
+import java.util.Collection;
+
+
+public class Movie {//This is OWNING Side
+	
+	private Integer movieId;
+	private String title;
+	private Collection<Actor> actors;
+	
+	public Movie() {
+		// TODO Auto-generated constructor stub
+	}
+	
+	public Movie(Integer movieId, String title, Collection<Actor> actors) {
+		super();
+		this.movieId = movieId;
+		this.title = title;
+		this.actors = actors;
+	}
+	
+	public Integer getMovieId() {
+		return movieId;
+	}
+	public void setMovieId(Integer movieId) {
+		this.movieId = movieId;
+	}
+	
+	
+	public String getTitle() {
+		return title;
+	}
+	
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	
+	public Collection<Actor> getActors() {
+		return actors;
+	}
+	
+	public void setActors(Collection<Actor> actors) {
+		this.actors = actors;
+	}
+	
+	public void addActor(Actor actor) {
+		actors.add(actor);
+		actor.getMovies().add(this);//Setting other end of the Association
+	}
+	
+}

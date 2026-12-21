@@ -1,0 +1,49 @@
+package example.hibernate.entity;
+
+import java.util.Collection;
+
+
+public class Actor {//This is INVERSE Side
+	
+	private Integer actorId;
+	private String name;
+	private Collection<Movie> movies;
+	
+	public Actor() {
+	
+		// TODO Auto-generated constructor stub
+	}
+	
+	public Actor(Integer actorId, String name, Collection<Movie> movies) {
+		super();
+		this.actorId = actorId;
+		this.name = name;
+		this.movies = movies;
+	}
+	
+	public Integer getActorId() {
+		return actorId;
+	}
+	
+	public void setActorId(Integer actorId) {
+		this.actorId = actorId;
+	}
+	
+	public String getName() {
+		return name;
+	}
+	
+	public void setName(String name) {
+		this.name = name;
+	}
+	
+	public Collection<Movie> getMovies() {
+		return movies;
+	}
+	
+	public void setMovies(Collection<Movie> movies) {
+		this.movies = movies;
+	}
+	
+
+}
