@@ -1,0 +1,188 @@
+Day 6:
+Querying the Database:
+Hibernate supports performing query operations on database tables. It is used to fetch meaningful results from the database table. The find() method from Session interface can also be used to fetch data from database table but it has one limitation. It can find only one record i.e. based upon identity. In order to fetch multiple records, query operations are required.
+Every ORM framework provides its own query language to perform query operations. In case of Hibernate, it is HQL i.e. Hibernate Query Language. Since relational database understands only SQL format, these HQL specific queries are converted into SQL and fired on database.
+
+Working with HQL:
+HQL just like SQL provides several clauses out of which 2 are commonly used:
+FROM
+SELECT
+
+FROM:
+It is the simplest form of HQL. It directly loads a list of entity class objects and therefore processing becomes very easy. In order to perform query operations first it is necessary to configure some query string. Hibernate provides a Query interface that can be used to perform query operation. Its reference is obtained using createQuery() method that makes use of the query string.
+
+Although FROM clause is very easy to handle, it has one drawback. Since it loads the entire data of the entity and if the whole data is not used, it leads to memory implications. This problem can be resolved using SELECT clause. It allows to load only that particular data which is must. This results into memory allocation as per the requirement.
+
+SELECT:
+It is used to select specific fields of the entity. This results into conservation of memory. It loads a list holding elements of an array of type java.lang.Object. Due to this behavior, processing becomes difficult.
+
+Working with Parameterized Queries:
+Sometimes, it is necessary to fetch data based upon some condition. This is possible by executing parameterized queries. HQL provides WHERE clause to accomplish this.
+
+The parameterized query can be written by sending parameters in 2 ways:
+Indexed Parameters
+Named Parameters
+
+Indexed Parameters:
+In this case, every parameter has index value that starts from 1 and increments by 1 moving from left to right. It is denoted by ‘?<index>’ notation.
+
+Named Parameters:
+In this case, instead of index, every parameter has some name assigned to it. The name is denoted by ‘:<name>’ notation.
+
+Working with Constructor Expression:
+It is a special feature that allows to build an object of a Java bean based upon HQL query string. It can resolve the problem of complexity regarding data processing using SELECT clause.
+
+Performing query operations without query:
+It is possible to perform query operations without writing the actual query. This is done using a special API known as Criteria API. It is used to perform query operations using regular Java semantics i.e. via method invocations etc. It mainly provides 2 interfaces:
+CriteriaBuilder
+CriteriaQuery
+
+CriteriaBuilder:
+Used to build some criterion as per the requirement.
+
+CriteriaQuery:
+Used to perform query operations based upon the criterion built by CriteriaBuilder.
+
+
+
+
+
+
+
+
+
+
+
+
+Spring:
+Spring is a Java based framework meant for handling various aspects of the application. Unlike Hibernate, it is not intended for doing only one thing; rather it handles several things e.g. it can be used to acquire enterprise services within the application.
+
+Why Spring:
+Prior to Spring, enterprise services could be acquired using a server side component known as EJB i.e. Enterprise Java Bean. Even though EJB was capable of acquiring enterprise services, it had limitations.
+Coding Complexity
+Application Server is must
+Difficulty in Unit Testing
+Tight Coupling with Application Server
+
+Spring can be used to eliminate these problems:
+Coding Simplicity
+Application Server is optional
+Simplifies Unit Test
+Loosely Coupled
+
+Spring Architecture:
+Like Jakarta EE, Spring also follows Component Driven Architecture. A component is an application level re-usable piece of code and it is of 2 types: Unmanaged and Managed. In general, Java SE platform consists of Unmanaged Components whereas Jakarta EE platform consists of Managed Components.
+
+In Java SE, even though components are Unmanaged, they are independent of any library whereas in Jakarta EE, even though components are Managed, they always need to depend upon some library e.g. servlet specific class must always need to depend upon servlet API i.e. HttpServlet.
+Spring provides dual service. It can manage the components even though they are simple Java classes i.e. independent of any library.
+
+Spring Modules:
+Spring handles several things through several modules. Every module has its own significance. The most commonly used modules are:
+Spring Core
+Spring AOP
+Spring Data Access
+Spring MVC
+Spring REST
+Spring Security
+Spring Cloud
+Spring AI
+
+Spring Core:
+It is the module present at the base. It is the foundation for all the other modules. It provides core functionalities for the application.
+
+Spring AOP:
+AOP stands for Aspect Oriented Programming. It is a set of principles that allows to decouple (separate) secondary concerns from primary concerns.
+
+Spring Data Access:
+Spring does not attempt to connect to database directly; rather it provides several hooks (adapters) for interaction with database through several persistence related technologies like JDBC, Hibernate, JPA etc.
+
+Spring MVC:
+Spring provides MVC module for building web applications. MVC stands for Model-View-Controller. It is a commonly used design pattern for building web applications.
+
+Spring REST:
+Spring provides REST module for building restful web services. It makes use of Spring MVC for the creation of REST end points. REST stands for Representational State Transfer. It is standard used by client and server for communication.
+
+Spring Security:
+It is used to secure resources within an application. Typically, it is handled at 2 levels:
+Authentication
+Authorization
+
+Spring Cloud:
+It is used to acquire cloud based support for the application. It allows to make use of cloud based infrastructure for deployment of the application.
+
+Spring AI:
+It is used to integrate with different types of LLMs for handling AI oriented operations.
+
+
+Spring Core:
+It is the module present at the base. It is the foundation for all the other modules. It mainly provides 2 core functionalities:
+Bean Management
+Dependency Injection
+
+Bean Management:
+In order to get the component managed by Spring’s environment i.e. container, it is necessary to declare that component to the environment of Spring. 
+Any component that is declared to the environment of Spring is called as a Bean or a Spring Bean. Once a bean is declared, Spring can manage its life cycle and therefore it is known as Bean Management.
+
+Getting Started:
+Setup Development Environment
+JDK
+IDE (Eclipse)
+Spring Library JARs
+Create an Interface
+Spring promotes programming by interfaces and therefore in general bean specific classes implement some interface.
+Create an Implementation Class
+This class implements the interface and overrides its method. This method will be invoked by a client program
+Declare a bean of the class type to Spring’s Environment
+Once the class is defined, the object of that class needs to be managed by Spring. This is done by declaring a bean of that class type to Spring’s environment. It is done by 2 ways:
+Using XML
+Using Annotations
+
+In case of XML, the file can have any name but by convention it is spring-config.xml. This file can be placed anywhere that means within the project or even outside the project but within the project is recommended. Ideally, it has to be placed under src/main/resources folder.
+Write the client program
+Once a bean is declared to Spring’s environment, it can be requested anytime by a client program. In order to request for the bean, Spring provides one service called as ApplicationContext. It is an interface having several implementation classes. The most commonly used class is FileSystemXmlApplicationContext. Once the context is initialized, it can be used to obtain the bean using getBean() method.
+Working with ApplicationContext:
+Spring provides a service called as ApplicationContext for loading beans. It is an interface having several implementation classes.
+
+FileSystemXmlApplicationContext:
+It is a class used to load application specific context from the XML file located on the file system. Therefore, it needs the file path.
+
+ClassPathXmlApplicationContext:
+It is a class used to load application specific context from the XML file located in the application’s classpath. If the file is present under src/main/resources, it automatically gets added into project’s classpath.
+
+Dependency Injection:
+Beans declared to Spring’s environment may have dependencies. In this case, Spring has to inject those dependencies into the bean and return that bean back to the client. This technique is known as Dependency Injection.
+
+Dependency Injection (DI) is also known as Inversion of Control (IOC) as the control is now shifted from client program to Spring’s container.
+
+While injecting values into dependent properties, Spring can invoke setter methods or parameterized constructor based upon configuration. If setter methods are used, it is called as Setter Injection and if parameterized constructor is used, it is called as Constructor Injection.
+
+Annotation Based Configuration:
+Spring provides an alternative to XML for declaring beans and it is called as annotation based configuration. Even though XML brings loose coupling, it has several drawbacks:
+It is lengthy
+It is time-taking
+It is error-prone
+
+These problems can be resolved using annotation based configuration as it fosters rapid application development.
+
+The annotation based configuration is divided into 2 types:
+Java Based Configuration
+Pure Annotation Based Configuration
+
+Java Based Configuration:
+In this approach, beans are declared to Spring’s environment using traditional Java semantics i.e. using new keyword.
+In order to declare the beans, it is necessary to define a Java class that is called as configuration specific class. This class can have any name but by convention, it is SpringConfig. In order to intimate Spring about this class as a configuration specific class, it must be annotated with @Configuration annotation.
+
+Once the configuration specific class is defined, it can be used to declare beans. It is done by defining a method that returns an object of the class of which a bean is to be declared. In order to intimate Spring about this method as a bean declaration method, it must be annotated with @Bean annotation. By default the bean gets declared with an ID that is the method name.
+
+Once the bean is declared, it can be accessed by a client program anytime. Spring provides a class called as AnnotationConfigApplicationContext for loading the beans.
+
+Bean Loading:
+The bean that is declared to Spring’s environment gets instantiated by Spring itself. This process is known as Bean Loading. There are 2 types of bean loading:
+EAGER
+LAZY
+
+EAGER:
+It is the behavior Spring follows by default. Spring instantiates the bean as soon as ApplicationContext is initialized. It does not wait for client program to make a request for the bean.
+
+LAZY:
+In this case, Spring instantiates the bean only when client program makes a request for it. In order to declare bean LAZY, @Lazy annotation is used. It is to be applied at the bean declaration method level.
