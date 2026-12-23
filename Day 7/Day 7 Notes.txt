@@ -1,0 +1,249 @@
+Day 7:
+Bean Life Cycle:
+The bean declared to Spring’s environment goes through several stages as per the following:
+INSTANTIATE
+POPULATE PROPERTIES
+SET BEAN NAME
+SET BEAN FACTORY
+SET APPLICATION CONTEXT
+POST PROCESS BEFORE INITIALIZATION
+POST CONSTRUCT
+AFTER PROPERTIES SET
+CUSTOM INITIALIZATION
+POST PROCESS AFTER INITIALIZATION
+READY
+PRE DESTROY
+DESTROY
+CUSTOM DESTROY
+
+INSTANTIATE:
+At this stage, bean is instantiated by container.
+
+POPULATE PROPERTIES:
+Container looks for the dependent properties if any and populates them.
+
+SET BEAN NAME:
+If the bean class implements BeanNameAware interface, it invokes setBeanName() method and passes ID of the bean to the method.
+
+SET BEAN FACTORY:
+If the bean class implements BeanFactoryAware interface, it invokes setBeanFactory() method and passes the reference of type BeanFactory interface to the method.
+
+SET APPLICATION CONTEXT:
+If the bean class implements ApplicationContextAware interface, it invokes setApplicationContext() method and passes the reference of type ApplicationContext interface to the method.
+
+POST PROCESS BEFORE INITIALIZATION:
+If there is any BeanPostProcessor interface implementation, its postProcessBeforeInitialization() method is invoked.
+
+POST CONSTRUCT:
+If there is any method within the bean class defined and annotated with @PostConstruct annotation, it gets invoked.
+
+AFTER PROPERTIES SET:
+If the bean class implements InitializingBean interface, its afterPropertiesSet() method gets invoked.
+
+CUSTOM INITIALIZATION:
+If the bean class implements any customized method for initialization, it gets invoked.
+
+POST PROCESS AFTER INITIALIZATION:
+If there is any BeanPostProcessor interface implementation, its postProcessAfterInitialization() method is invoked.
+
+READY:
+At this stage bean is ready to be used by client.
+
+PRE DESTROY:
+If there is any method within the bean class defined and annotated with @PreDestroy annotation, it gets invoked.
+
+DESTROY:
+If the bean class implements DisposableBean interface, its destroy() method gets invoked.
+
+CUSTOM DESTROY:
+If the bean class implements any customized method for destroy, it gets invoked.
+
+Bean Scopes:
+Every bean declared to Spring’s environment has some scope. There are 5 types of scopes:
+singleton
+prototype
+request
+session
+global-session
+
+singleton:
+It is the default scope of the bean. If the same bean is requested multiple times, Spring returns the same object.
+
+
+prototype:
+It is in contrast to singleton. If the same bean is requested multiple times, Spring returns new object every time. To modify scope, Spring provides @Scope annotation. It is to be applied at the bean declaration method level.
+
+request:
+It is applicable in Spring MVC environment only. It binds the bean to the object of type jakarta.servlet.http.HttpServletRequest.
+
+session:
+It is applicable in Spring MVC environment only. It binds the bean to the object of type jakarta.servlet.http.HttpSession.
+
+global-session:
+It is applicable in Sprint Portlet environment only.
+
+Bean Wiring:
+When a bean depends upon another bean, Spring has to build inner bean, wire it with the outer bean and then return the outer bean back to the client. This process is known as Bean Wiring.
+
+There are 2 types of bean wiring:
+Explicit
+Implicit
+
+Explicit:
+In this approach, which bean is to be wired is mentioned explicitly. 
+
+Implicit:
+In this approach, instead of mentioning the bean to be wired explicitly, Spring automatically figures it out and wires it. Hence this type of bean wiring is also called as auto wiring. Spring provides @Autowired annotation to achieve this. It can be applied either at the field level, setter method level of the field, parameterized constructor level provided the constructor accepts the relevant parameter of that type or even any other method provided the method accepts the relevant parameter of that type.
+
+How Auto-wiring works:
+Spring identifies type of the field being auto-wired. Then it tries to search for the bean of that type in the configuration unit. If found, wires that bean.
+
+
+What if, bean is not found?
+If bean is not found, it results into UnsatisfiedDependencyException because the default behavior of auto-wiring is MANDATORY. It can be changed to OPTIONAL using the setting [required = false].
+
+What if multiple beans are found?
+If multiple beans are found, it results into an ambiguity and throws same exception. In order to resolve this ambiguity, Spring provides 2 annotations:
+@Primary
+@Qualifier
+
+@Primary:
+Used at the bean declaration method level to mark that bean as PRIMARY.
+
+@Qualifier:
+Used at the same level as that of @Autowired annotation. Specifies ID of the bean that is to be qualified.
+
+Pure Annotation Based Configuration:
+In this approach, beans are not declared using typical Java semantics i.e. new keyword, method definitions etc; rather they are declared using several stereo-type annotations. 
+E.g. Spring provides an annotation known as @Component that is to be applied at the class level to mark that class as a component specific class so that Spring can manage it.
+However, Spring cannot pickup this class unless the package in which this class resides gets scanned. In order to perform scanning, Spring provides @ComponentScan annotation. It is to be applied at the configuration specific class level. If package name is not mentioned, by default it scans the same package in which configuration specific class is available.
+
+Spring AOP:
+AOP stands for Aspect Oriented Programming. It is a set of principles that allows to decouple (separate) secondary concerns from primary concerns.
+
+Since secondary concerns are decoupled from primary concerns, it brings 2 benefits:
+Modularity
+Reusability
+
+
+These secondary concerns cut across several points within the application and hence they are also called as cross cutting concerns e.g. logging, transaction management, security etc.
+
+AOP Terminologies:
+In Spring AOP, there are 5 terminologies in use:
+Advice
+Join Point
+Point Cut
+Aspect
+Proxy
+
+Advice:
+It defines WHAT and WHEN of an aspect.
+
+Join Point:
+It is the probable location where an aspect CAN BE plugged-in.
+
+Point Cut:
+It is the exact location where an aspect IS TO BE plugged-in.
+It defines WHERE of an aspect.
+
+Aspect:
+It is the combination of Advice and Point Cut. It defines WHAT, WHEN as well as WHERE.
+
+Proxy:
+It is an object used to intercept the request. It acts as a mediator between the client program and the actual target object. When the client program invokes a method on the target object, proxy comes in between and intercepts the request.
+
+Weaving:
+In AOP, proxy comes in between and intercepts the request. The process of proxy generation is called as weaving. In general, weaving is of 3 types:
+Compile Time
+Class Load Time
+Runtime
+
+Compile Time:
+In this case, proxy is generated when the target class is compiled.
+
+Class Load Time:
+In this case, proxy is generated when the target class is loaded.
+Runtime:
+In this case, proxy is generated at runtime i.e. during execution itself.
+
+In Spring AOP, weaving always takes place at runtime.
+
+Types of Advices:
+In Spring AOP, advices are divided into 5 types:
+Before Advice
+After Returning Advice
+After Throwing Advice
+After Advice
+Around Advice
+
+Before Advice:
+It is used to handle the functionality before the execution of target method.
+
+After Returning Advice:
+It is used to handle the functionality after successful execution of target method.
+
+After Throwing Advice:
+It is used to handle the functionality when the target method throws some exception.
+
+After Advice:
+It is used to handle the functionality irrespective of whether the target method executes successfully or not.
+
+Around Advice:
+It is not a separate advice; rather it is a combination of all the above mentioned advices.
+
+AOP Support in Spring:
+AOP in Spring is supported by a 3rd party library known as AspectJ. It provides several annotations.
+@Aspect
+@Before
+@AfterReturning
+@AfterThrowing
+@After
+@Around
+@Pointcut
+
+@Aspect:
+Applied at the class level to mark the class as an aspect.
+
+@Before:
+Applied at the method level so that the method gets invoked before the execution of target method.
+
+@AfterReturning:
+Applied at the method level so that the method gets invoked after successful execution of target method.
+
+@AfterThrowing:
+Applied at the method level so that the method gets invoked when the target method throws some exception.
+
+@After:
+Applied at the method level so that the method gets invoked irrespective of whether the target method executes successfully or not.
+
+@Around:
+Applied at the method level for configuring Around Advice.
+
+@Pointcut:
+Applied at the method level to mark the method as a point cut. This method is just used for forward referencing. It does not participate in the execution.
+
+Enabling Proxy Generation:
+Even though proxy comes in between and intercepts the request, by default proxy generation is disabled because all beans may not be required to be advised. But the beans for which aspect is to be plugged-in, for them it is necessary to enable proxy generation. This is possible using an annotation @EnableAspectJAutoProxy. It is to be applied at the configuration specific class level.
+Getting Started:
+Setup Development Environment
+JDK
+IDE (Eclipse)
+Spring Library JARs
+AspectJ Library JARs (aspectjweaver, aspectjrt)
+Create a bean class (Target)
+Create an aspect oriented class
+Create a configuration specific class
+Write the main class
+Working with Around Advice:
+In Spring AOP, it is possible to combine all the advises into a single advice that is called as Around Advice. Since it is a single advice responsible for handling the entire functionality, it defines only one public method and all the remaining methods are private methods. This public method is used to invoke all the private methods relevant to advice specific functionality. However, these methods have to be called with proper demarcation e.g. in between the methods pertaining to Before Advice and After Returning Advice, control should jump to the target method.
+
+This is possible by using an interface known as ProceedingJoinPoint. It provides a method called as proceed() that allows to invoke the target. Its reference can be injected into method signature using Spring’s Dependency Injection feature. In order to configure this method as an Around Advice, it is to be annotated with @Around annotation.
+
+
+
+
+
+
+
+
+
