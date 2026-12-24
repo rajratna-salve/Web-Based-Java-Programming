@@ -1,0 +1,166 @@
+Day 8:
+Spring MVC:
+Spring framework provides a module known as Spring MVC that is meant for developing web applications.
+
+MVC:
+MVC stands for Model-View-Controller. It is a commonly used design pattern or architecture for building web applications. It is not tied to any specific technology. All technologies like Dot Net, Python and Java make use of MVC for building web applications.
+
+Model:
+It is responsible for handling business logic of the application. It is also responsible for holding application specific data. In Jakarta EE enabled applications, it is implemented using either simple Java classes or EJBs (Enterprise Java Beans).
+
+View:
+It is responsible for handling presentation logic of the application. It is used either to accept data from end user or present the same to the user. In Jakarta EE enabled applications, it is implemented using either HTML or JSP pages.
+
+Controller:
+It is responsible for handling navigation and workflow of the application. It is used to bridge the gap between Model and View. In Jakarta EE enabled applications, it is implemented using Servlets.
+
+Types of MVC:
+MVC architecture is divided into 2 types:
+MVC 1
+MVC 2
+
+MVC 1:
+In this approach, all the 3 aspects i.e. Model, View and Controller are handled using JSPs. Since everything is taken care by JSP, it is also called as page-centric architecture. Since it leads to tight coupling, it is not recommended.
+
+MVC 2:
+In this approach, all the 3 aspects i.e. Model, View and Controller are separated from each other. Model is taken care by simple Java classes or EJBs, View is by JSPs and Controller is by Servlets. Since the entire navigation and workflow is handled by servlets, it is also called as servlet-centric architecture. Since it leads to loose coupling, it is highly recommended. 
+
+MVC in Spring MVC:
+Spring MVC is completely based upon MVC 2 architecture and therefore it enforces standard practices.
+
+Benefits:
+Standard Practices
+Smooth Workflow
+Rich Tag Library
+Supports Different View Technologies
+Supports Different View Options
+
+Spring MVC Add-On:
+Apart from MVC 2, Spring MVC follows one more design pattern known as Front Controller. It is a single servlet present within the application and it is responsible for handling the entire navigation and workflow. Every request made by client first hits this front controller and then further delegation takes place.
+
+Spring MVC Components:
+Spring MVC mainly consists of 5 components:
+Front Controller
+Controller
+Model
+View
+View Resolver
+
+Front Controller:
+It is a single controller servlet present within the application responsible for accepting all the incoming requests. It is predefined by Spring MVC and it is called as DispatcherServlet. It needs to be configured in such a way that it can accept all the incoming requests.
+
+Controller:
+It is a component responsible for handling the request. It may call Model for further processing. It returns a view name back to front controller. It is to be user defined and it is provided using a simple Java class.
+
+Model:
+It is a component responsible for handling business logic of the application. It also stores application specific data. It is to be user defined and it is provided using a simple Java class.
+View:
+It is a component responsible for handling presentation logic of the application. It is to be user defined and generally provided using JSPs.
+
+View Resolver:
+The data returned from controller back to front controller is the view name. Front controller has to resolve the actual view based upon certain properties including view name. This is done using a component known as View Resolver. It is predefined by Spring MVC but it needs to be configured. There are several view resolvers available but the most commonly used view resolver is InternalResourceViewResolver.
+
+Getting Started with Spring Boot:
+Spring Boot is a Java based framework that extends the functionality of Spring framework. It can be used to simply development using Spring features and therefore it is widely used in Spring based projects.
+
+Key Features:
+Simplified Dependency Management
+Minimized Configuration
+Simplified Server Environment
+
+Creating Spring Boot Project:
+In order to start with Spring Boot, it is necessary to create a Spring Boot project. It can be done using several options:
+Spring Boot Starters (Plug-Ins available with some IDEs e.g. STS)
+Spring Boot CLI (Command Line Interface)
+Spring Initializer (Web Interface => start.spring.io)
+
+Spring Boot Core API:
+The core API of Spring Boot mainly provides 2 things:
+@SpringBootApplication
+SpringApplication
+
+@SpringBootApplication:
+It is an annotation to be applied at the class level. It is a combination of 3 annotations:
+@Configuration
+@ComponentScan
+@EnableAutoConfiguration
+
+Due to this behavior, it can be used to configure beans and perform package scanning as well.
+
+SpringApplication:
+It is a class used to bootstrap the application. It provides a static method called as run() that is used to kick start the embedded Tomcat if present within the application.
+
+Getting Started with Spring MVC:
+Create a Spring Boot project with WEB dependency.
+Configure Front Controller
+In Spring MVC, all the requests hit to one and only component i.e. Front Controller. It is predefined by Spring MVC using the class known as DispatcherServlet. However, it needs to be configured in such a way that it accepts all the requests. If Spring Boot is used, it gets configured automatically with the desired URL mapping.
+Create a View
+Spring MVC provides support for several view based technologies; however the most commonly used view type is JSP. It is to be user defined.   
+Create a Controller:
+The request made by client needs to be handled for further processing. It is done by defining a controller which is a simple Java class. To mark that class as a controller, it needs to be annotated with @Controller annotation. Once the class is defined, it can be used to handle HTTP requests. This is done by defining a method that returns a view name. This method is considered as a request-handling method. In order to configure the method as a request-handling method, it needs to be annotated with @RequestMapping annotation.
+Configure View Resolver
+The value returned from controller to front controller is the view name. Front controller has to resolve the view based upon this view name with additional properties. This is done using a component known as View Resolver. It is predefined by Spring MVC but it needs to be configured. There are several view resolvers available; but the most commonly used view resolver is InternalResourceViewResolver. It is configured by Spring Boot based upon 2 properties: prefix and suffix.
+
+Processing HTML Form:
+In a web application, client sends data towards server using HTML form. Server needs to capture this data, process it and generate the response. This is known as HTML Form Processing.
+The data sent by client is attached to the object of type HttpServletRequest in the form of [name=value] pair. In order to capture this data, HttpServletRequest type of object is to be used. It can be injected into request-handling method using Spring’s DI feature.
+
+Retrieving Request Parameters without HttpServletRequest:
+It is possible to retrieve request parameters without relying upon HttpServletRequest. This is done by accepting parameters in the request-handling method. However, to capture the data, it is necessary to bind request parameters with local variables declared in the request-handling method. It is done using @RequestParam annotation. It is to be applied at the local variable level declared in method signature.
+
+Rendering Data in View:
+Rendering client specific data in the resultant view is a very common requirement. In this case, first it is necessary to store data into some model object. Spring MVC provides a corresponding interface called as Model to handle this. In order to use, it needs to be injected in the request handling method. Once it is injected, it can be used to add data using several methods e.g. addAttribute(). However, this data is attached at REQUEST level by default. In order to attach the data at SESSION level, @SessionAttributes annotation is used. It is to be applied at the controller specific class level.
+
+Spring REST:
+Spring Framework provides a module known as Spring REST that is meant for building Restful Web Services.
+REST stands for Representational State Transfer. It is a standard used by client and server for communication. REST is also a type of web service.
+
+What is a Web Service?
+Web Service is a software system designed to have Machine-to-Machine, Inter-Operable Communication, Over the Network.
+
+Machine-to-Machine:
+In the context web service, there are mainly 2 entities involved:
+Service Provider
+Service Consumer
+
+Service Provider:
+It is an individual or an organization that defines the service and makes it available to others.
+
+Service Consumer:
+It is an application that consumes the service.
+The service provider and service consumer, both are hosted on different machines.
+
+Inter-Operable Communication:
+The service provider defines the service without knowing about the details of consumer in advance. E.g. the provider might have defined the service using Java running on Linux and the consumer might be developed in Dot Net running on Windows. Even though technology domains are different, operating systems are different, they can communicate smoothly. This is known as Inter-Operable Communication.
+
+Over the Network:
+Since provider and consumer are hosted on different machines, they communicate with each other using some network protocol.
+
+Types of Web Services:
+There are 2 types of web services:
+SOAP Based
+Restful
+
+SOAP Based:
+SOAP stands for Simple Object Access Protocol. It is a standard used by client and server for communication. Client and server communicate with each other by exchanging data in the form of XML and protocol used for sending or receiving data is HTTP. Hence it is a combination of XML and HTTP that is known as SOAP.
+
+Restful:
+Restful web service is another approach of handling interactions between client and server. Restful web services are also commonly referred as REST APIs or even REST end points.
+
+REST stands for Representational State Transfer. Unlike SOAP based web services, REST works with plain HTTP protocol.
+
+Representational:
+When a client makes a request for some data, server populates that data as per its own standard and sends it back to the client. When it arrives on client side, the client consumes that data in any format that is suitable to the client itself. Once the data is consumed, it can be represented on as need basis. If the client is any UI based technology like Angular, React etc, the most commonly used format is JSON i.e. Java Script Object Notation.
+
+
+State:
+The state of a resource can be populated on server side or even on client side. When client requests for some data, it is populated on server side and when client sends some data, it is populated on client side.
+
+Transfer:
+The state populated on one side needs to be made available on another side. This is possible by transferring the state.
+
+
+
+
+
+
