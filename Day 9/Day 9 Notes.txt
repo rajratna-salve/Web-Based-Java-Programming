@@ -1,0 +1,94 @@
+Day 9:
+Implementing REST:
+Since REST is information-centric and completely based upon plain HTTP protocol, it is not tied to any specific technology. All popular technologies e.g. Java, Dot Net, Python and Node JS provide support for REST implementation.
+
+In case of Java, there are several options available:
+JAX-RS using Jersey Framework
+Spring MVC
+
+Although several options are available, the most popular is Spring MVC through Spring Boot.
+
+Creating REST End-Point:
+Create Spring Boot project with WEB Dependency
+Expose the End-Point with some URL
+In order to expose REST end-points, it is necessary to define a Java class annotated with @Controller annotation. Once the class is defined, it can be used to expose REST end-points. This is done by defining a method. However, in REST, the value returned from Controller back to Front Controller is the data and not the view name. In order to intimate server about this, Spring MVC provides an annotation known as @ResponseBody. It is to be applied at the return-type level.
+
+Although @ResponseBody can serve the purpose, it is mandatory to be used every time while building a REST API. This problem can be resolved using an annotation known as @RestController. It is a combination of @Controller and @ResponseBody.
+
+Java-JSON Conversion:
+When server sends data towards client in the form of Java object, at the time of retrieval, client consumes that data in the form of JSON. 
+Similarly, when client sends data towards server in the form of JSON, at the time of retrieval, server captures that data in the form of Java object.
+This conversion between Java and JSON is done by Spring MVC through a 3rd party library known as Jackson.
+
+Layered Architecture:
+In any business application including REST, data is permanently maintained in some data store e.g. File System, Database or even LDAP. In this case the restful controller has to interact with the data store for further operations. This activity is decomposed into several layers which form a layered architecture.
+
+The layered architecture mainly consists of 3 layers:
+Controller Layer
+Service Layer
+Repository Layer (DAO Layer)
+
+Controller Layer:
+It is responsible for handling client interactions. It handles requests coming from client and generates response back to the client. It is defined using a Java class annotated with @RestController annotation.
+
+Service Layer:
+It is responsible for handling business logic of the application. It may receive data from controller layer or provide the same to the controller layer. It is defined using a Java class annotated with @Service annotation.
+
+Repository Layer:
+It is responsible for handling interactions with data store. It is used to perform CRUD operations. It can be defined using a Java class annotated with @Repository annotation but not required in most of the applications especially while working with databases.
+
+Working with Parameterized URLs:
+URLs in REST API may accept one or many parameters. The parameter values are unknown and for these unknown parameters, ‘{ }’ notation is used.
+E.g.
+/employees/{ID} => Finding an Employee against its ID
+/employees/with-sal-between/{min}/and/{max} => Finding employees earning salaries between minimum and maximum. 
+
+The place holder used in the URL is commonly referred as path variable. The value present in the path variable needs to be captured and stored into the local variable declared in method’s signature. This is done using @PathVariable variable. It is to be applied at local variable level.
+
+Performing CREATE Operation:
+Sometimes instead of retrieving data, client may want to create a new data on server. In this case, client sends HTTP POST request and server handles the same for further processing.
+The data sent by client gets attached to HTTP Request. When the request comes on server side, it is necessary to fetch that data from HTTP Request and bind it with the local reference variable declared in method signature. This is done using @RequestBody annotation. It is to be applied at local variable level.
+
+Making HTTP POST request:
+When the server is configured to accept a POST request, its working can be tested by sending a POST request with some data typically in the form of JSON. This is done using some fake or dummy REST client like POSTMAN or Talend API Tester from Google Chrome.
+
+Hitting the Database:
+In many business applications including REST, frequently data is stored into a database. In this case, it is necessary to interact with database for handling CRUD operations. This is possible using a separate module known as Spring Data Access.
+
+It allows any Spring based application to interact with database through some persistence related technology like JDBC, Hibernate or even JPA.
+
+If any of these technologies is used, developer still has to write some code for persistency. Even though the domain is different, the overall code for persistency remains same. Only the changing part is entity type and sometimes ID type. Once the entity type and the ID type information are mentioned, the entire code for persistency is generated by Spring. This is possible using an extension to Spring Data Access module known as Spring Data JPA.
+
+Spring Data JPA provides several APIs but the most frequently used is an interface known as JpaRepository. It is a generic interface that works upon 2 things:
+Entity Type
+ID Type
+
+It can be customized by defining its sub interface.
+E.g.
+public interface DoctorRepo extends JpaRepository<Doctor,Integer>.
+
+Once the interface is defined based upon entity type and ID type, the entire implementation for this interface is given by Spring framework.
+
+The database configuration setup is done using configuration file which is application.properties.
+Performing UPDATE:
+To perform insertion, JpaRepository interface provides save() method. However, it is the same method that can be used to perform UPDATE operation as well. Actually, it is intended for handling UPSERT operation. If it receives a same value for ID field, it performs UPDATE otherwise INSERT.
+
+The UPDATE operation is divided into 2 types:
+Full UPDATE (Modifying all the fields)
+Partial UPDATE (Modifying some of the fields)
+
+In general, for performing Full UPDATE, HTTP PUT request is made and for Partial UPDATE, HTTP PATCH request is made.
+
+Working with HTTP Response:
+While implementing REST API, it is always important to send correct response back to the client based upon which client can take necessary action.
+E.g. If client is looking for something on server and if it is not available, server must send the response status as 404 i.e. NOT FOUND.
+
+This can be done using several options out of which one is firing an exception. However, when the exception is fired, the response is sent with status as 500 i.e. Internal Server Error. In order to change the status, Spring provides @ResponseStatus annotation. It is to be applied at the exception specific class level.
+
+
+
+
+
+
+
+
