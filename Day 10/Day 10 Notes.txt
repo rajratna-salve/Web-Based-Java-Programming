@@ -1,0 +1,222 @@
+Day 9:
+Implementing REST:
+Since REST is information-centric and completely based upon plain HTTP protocol, it is not tied to any specific technology. All popular technologies e.g. Java, Dot Net, Python and Node JS provide support for REST implementation.
+
+In case of Java, there are several options available:
+JAX-RS using Jersey Framework
+Spring MVC
+
+Although several options are available, the most popular is Spring MVC through Spring Boot.
+
+Creating REST End-Point:
+Create Spring Boot project with WEB Dependency
+Expose the End-Point with some URL
+In order to expose REST end-points, it is necessary to define a Java class annotated with @Controller annotation. Once the class is defined, it can be used to expose REST end-points. This is done by defining a method. However, in REST, the value returned from Controller back to Front Controller is the data and not the view name. In order to intimate server about this, Spring MVC provides an annotation known as @ResponseBody. It is to be applied at the return-type level.
+
+Although @ResponseBody can serve the purpose, it is mandatory to be used every time while building a REST API. This problem can be resolved using an annotation known as @RestController. It is a combination of @Controller and @ResponseBody.
+
+Java-JSON Conversion:
+When server sends data towards client in the form of Java object, at the time of retrieval, client consumes that data in the form of JSON. 
+Similarly, when client sends data towards server in the form of JSON, at the time of retrieval, server captures that data in the form of Java object.
+This conversion between Java and JSON is done by Spring MVC through a 3rd party library known as Jackson.
+
+Layered Architecture:
+In any business application including REST, data is permanently maintained in some data store e.g. File System, Database or even LDAP. In this case the restful controller has to interact with the data store for further operations. This activity is decomposed into several layers which form a layered architecture.
+
+The layered architecture mainly consists of 3 layers:
+Controller Layer
+Service Layer
+Repository Layer (DAO Layer)
+
+Controller Layer:
+It is responsible for handling client interactions. It handles requests coming from client and generates response back to the client. It is defined using a Java class annotated with @RestController annotation.
+
+Service Layer:
+It is responsible for handling business logic of the application. It may receive data from controller layer or provide the same to the controller layer. It is defined using a Java class annotated with @Service annotation.
+
+Repository Layer:
+It is responsible for handling interactions with data store. It is used to perform CRUD operations. It can be defined using a Java class annotated with @Repository annotation but not required in most of the applications especially while working with databases.
+
+Working with Parameterized URLs:
+URLs in REST API may accept one or many parameters. The parameter values are unknown and for these unknown parameters, ‘{ }’ notation is used.
+E.g.
+/employees/{ID} => Finding an Employee against its ID
+/employees/with-sal-between/{min}/and/{max} => Finding employees earning salaries between minimum and maximum. 
+
+The place holder used in the URL is commonly referred as path variable. The value present in the path variable needs to be captured and stored into the local variable declared in method’s signature. This is done using @PathVariable variable. It is to be applied at local variable level.
+
+Performing CREATE Operation:
+Sometimes instead of retrieving data, client may want to create a new data on server. In this case, client sends HTTP POST request and server handles the same for further processing.
+The data sent by client gets attached to HTTP Request. When the request comes on server side, it is necessary to fetch that data from HTTP Request and bind it with the local reference variable declared in method signature. This is done using @RequestBody annotation. It is to be applied at local variable level.
+
+Making HTTP POST request:
+When the server is configured to accept a POST request, its working can be tested by sending a POST request with some data typically in the form of JSON. This is done using some fake or dummy REST client like POSTMAN or Talend API Tester from Google Chrome.
+
+Hitting the Database:
+In many business applications including REST, frequently data is stored into a database. In this case, it is necessary to interact with database for handling CRUD operations. This is possible using a separate module known as Spring Data Access.
+
+It allows any Spring based application to interact with database through some persistence related technology like JDBC, Hibernate or even JPA.
+
+If any of these technologies is used, developer still has to write some code for persistency. Even though the domain is different, the overall code for persistency remains same. Only the changing part is entity type and sometimes ID type. Once the entity type and the ID type information are mentioned, the entire code for persistency is generated by Spring. This is possible using an extension to Spring Data Access module known as Spring Data JPA.
+
+Spring Data JPA provides several APIs but the most frequently used is an interface known as JpaRepository. It is a generic interface that works upon 2 things:
+Entity Type
+ID Type
+
+It can be customized by defining its sub interface.
+E.g.
+public interface DoctorRepo extends JpaRepository<Doctor,Integer>.
+
+Once the interface is defined based upon entity type and ID type, the entire implementation for this interface is given by Spring framework.
+
+The database configuration setup is done using configuration file which is application.properties.
+Performing UPDATE:
+To perform insertion, JpaRepository interface provides save() method. However, it is the same method that can be used to perform UPDATE operation as well. Actually, it is intended for handling UPSERT operation. If it receives a same value for ID field, it performs UPDATE otherwise INSERT.
+
+The UPDATE operation is divided into 2 types:
+Full UPDATE (Modifying all the fields)
+Partial UPDATE (Modifying some of the fields)
+
+In general, for performing Full UPDATE, HTTP PUT request is made and for Partial UPDATE, HTTP PATCH request is made.
+
+Working with HTTP Response:
+While implementing REST API, it is always important to send correct response back to the client based upon which client can take necessary action.
+E.g. If client is looking for something on server and if it is not available, server must send the response status as 404 i.e. NOT FOUND.
+
+This can be done using several options out of which one is firing an exception. However, when the exception is fired, the response is sent with status as 500 i.e. Internal Server Error. In order to change the status, Spring provides @ResponseStatus annotation. It is to be applied at the exception specific class level.
+
+Day 10:
+Working with Response Status:
+It is possible to generate appropriate response depending upon the status of the request handling process along with the actual data. Spring provides a class called as ResponseEntity to handle this. It provides several static methods for specifying the type of response. E.g. ok(), notFound() etc.
+
+Working with DSL:
+DSL stands for Domain Specific Language. It is a feature that allows to perform query operations as per the domain specific needs.
+
+E.g.
+Finding employees based upon salary, finding products based upon price etc. Even though these requirements are domain specific, developer is not required to provide any implementation for it; rather developer is supposed to provide only direction and the relevant implement is given by Spring. This is possible by declaring relevant methods in the repository specific interface. These methods must adhere to some naming conventions e.g. findByXxx().
+
+E.g. If the entity class is Employee having a field named as sal, then the finder method looks like findBySal().
+
+Customizing DSL:
+Sometimes it is a requirement for having further customizations. By default DSL works with ‘=’ operator. The requirement might be for ‘<’ or ‘>’ etc. This is possible using an annotation called as @Query. It specifies the query string using which the query gets fired. It is to be applied at the declared method level. However, the named parameter used in the query string needs to be bound with the local variable declared in the method signature. This is done using @Param annotation. It is to be applied at the local variable level. If local variable name and named parameter name are same, @Param is not required.
+
+Spring Security:
+In any business application, security is one of the most important service requirements. It allows to secure the resources present within the application. It is not tied to any specific category of application; rather it might be required for all types of applications e.g. Desktop, Web Based, Mobile Based etc.
+Every technology provides its own mechanism for implementing security. In case of Spring based application, there is a separate module known as Spring Security.
+Levels in Security:
+In any secured application, there are mainly 2 levels involved:
+Authentication
+Authorization
+
+Authentication:
+It tells whether a user is permitted to enter into the system or not. Typically, it is handled against some credentials like username and password.
+
+Authorization:
+It is the next level of security. It tells what privileges user has got to perform some operation e.g. a regular user can read its own data but cannot read other’s data or even cannot create, update or delete the data whereas an admin user can handle all these operations.
+
+Entities in Security:
+In any secured application, there are mainly 2 entities involved:
+Users
+Roles
+
+Users:
+These are the actual users using the system. A system may have one or many users and the count is not fixed.
+
+Roles:
+These are the logical entities present in the system. They are domain specific. A system may have one or many roles and the count is fixed.
+
+E.g.
+Airport system may have roles like:
+Passenger
+Cabin Crew Senior
+Cabin Crew Junior
+Pilot
+Custom Officer
+
+Hospital system may have roles like:
+Patient
+Doctor
+Anesthetist
+Surgeon
+Nurse
+
+
+In general, a user can play multiple roles similarly under one role there can be multiple users.
+
+Getting Started with Spring Security:
+Create a Spring Boot project with WEB and Security dependency
+Create a rest end point
+
+When the server is launched and request is made, Spring Security redirects to LOGIN page asking for username and password. By default, Spring security provides a single user with a username as ‘user’ and password is the randomly generated string in the server console.
+
+When user logs-in to the system successfully, server creates a session for the user and assigns a unique Session ID for that session. It sends the Session ID back to the client. When the client sends sub-sequent request, sends back the same Session ID towards server and server understands that this user is already authenticated and does not ask again for credentials.
+
+User can terminate the session by accessing ‘logout’ URL. It provides a button for LOGOUT and once it is clicked, session is closed. Henceforth any request made to the application will be again redirected to LOGIN page.
+
+By default, Spring Security comes-up with following behavior:
+Credentials
+LOGIN page
+/logout URL
+LOGOUT page
+Secures every resource
+
+Credentials:
+By default it provides a username as ‘user’ and password is randomly generated in server console. This password changes for every startup. Since it is a temporary arrangement, it is not recommended at all in production environment.
+
+LOGIN page:
+This is the page for which control is redirected when any request is made. Typically it accepts information about username and password.
+
+/logout URL:
+Any time to come out of the session, a client can use ‘/logout’ URL. This causes to divert the control to LOGOUT page.
+
+LOGOUT page:
+This is the page that allows to logout from the application. It causes to terminate the current session.
+
+Secures every resource:
+Spring security secures every resource. It asks user to authenticate not only for existing resources but also for non existing resources.
+
+Configuring Spring Security:
+Whatever is the default behavior provided by Spring Security module is not sufficient as it has several limitations.
+
+It provides only one user
+It has control on authentication but not authorization
+It secures every resource or URL
+
+Only One User:
+In large scale application, there are several users and they need to be configured there just a single user is not sufficient.
+
+No control on authorization:
+In an application, it needs to be configured that which resource are to secured at moderate level and which resources are to be secured at high level.
+
+Secures every resource:
+In an application, there might be resources for which security is not required at all e.g. /aboutUs, /ourServices, /contactUs etc.
+
+Customizing Default Credentials:
+It is possible customize the default credentials provided by Spring Security. This is done by adding relevant entries into application.properties file.
+
+Even though this option allows changing the default credentials, it can be used up to limited extent e.g. only one user, only authentication and securing all resources. In order to handle further requirements, it is necessary to configure Spring Security to the next level.
+
+Configuring multiple users:
+Since many applications have multiple users, they need to be configured with their username, password and role they play within the application. This is done using an interface called as UserDetailsService where its bean needs to be configured.
+In order to configure actual users, Spring Security provides another interface called as UserDetails. In order to get the object of type UserDetails, Spring Security provides a class called as User.
+
+Once the users are configured, it is necessary to encode their passwords using some password encoder so that it cannot be hacked. Spring Security enforces to use some password encoder; but if passwords are not to be encoded, Spring Security provides a class known as NoOpPasswordEncoder. Since it does not encode any password, it is declared as ‘deprecated’. There are several password encoders available out of which the most commonly used is BCrypt. Spring provides a relevant class for BCrypyt known as BCryptPasswordEncoder. It is to be used by declaring its bean.
+
+Once the users are configured with their passwords encoded, it is still needed to specify which resources are to be secured at what level, which resources are not to be secured etc. This is done by declaring a bean of type SecurityFilterChain. It is an interface that is used to execute several filters in a specific chain.
+
+Retrieving users from Database:
+In any large scale application, user details like username, password, role etc are permanently stored in a database. In this case, Spring Security needs to validate the users (authenticate or authorize) which are maintained in database. This is possible by interacting with database using Spring Data JPA.
+
+When user is about to login, the information sent by user like username and password needs to be verified against the existing users. This is done using a special service known as AuthenticationProvider. It makes use of UserDetailsService to get the information about the existing users. In case of loading users from database, it is necessary to customize AuthenticationProvider which is done by declaring its bean. It mainly works upon 2 things:
+UserDetailsService => Holds data about users
+PasswordEncoder => Encodes the passwords
+
+In order to use UserDetailsService, it is necessary to declare its bean. This is done by defining an implementation class of type UserDetailsService annotated with @Service annotation.
+
+
+
+
+
+
+
+
